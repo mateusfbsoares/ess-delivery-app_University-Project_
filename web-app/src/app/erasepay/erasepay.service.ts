@@ -17,12 +17,12 @@ export class ErasepayService {
   }
 
   //     user/pay
-  delete(idUser:string, idMethod:string): Promise<Metodos_Pagamento[]> {
+  delete(idUser:string, idMethod:string): Promise<Metodos_Pagamento> {
     
     return this.http.delete(this.taURL + "/user/" + idUser +"/metodos/" + idMethod)
       .toPromise()
       .then(res => {console.log("staus: " + res.status)
-        if (res.status === 201) {return res.json() as Metodos_Pagamento[]} else {return null;}
+        if (res.status === 201) {return res.json() as Metodos_Pagamento} else {return null;}
       })
       .catch(this.catch);
   }

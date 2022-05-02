@@ -67,6 +67,8 @@ export class ErasepayComponent implements OnInit {
     this.mainPay = JSON.parse(localStorage.getItem("mainPay"));
     this.mainName = this.mainPay.name;
 
+    console.log(this.mainPay.type);
+
   }
 
 
